@@ -1,0 +1,5 @@
+city,earners,location,data_quality,outlier_count,reference_year,home_price_usd,household_net_monthly_usd,price_to_annual_net_income,selected_family_recurring_usd,selected_recurring_share_pct,remaining_before_housing_and_other_costs_usd,income_annual_wage_usd_ppp,income_reference_year,property_usd_per_sqm,property_reference_year
+Vienna,1,centre,1,2,,792042.75,2735.42,24.129224214197453,320.24,11.707160143597692,2415.1800000000003,78301.337,2025,5133.0,2026
+Vienna,1,outside centre,1,2,,496720.45,2735.42,15.132363890493355,320.24,11.707160143597692,2415.1800000000003,78301.337,2025,5133.0,2026
+Vienna,2,centre,1,2,,792042.75,5470.84,12.064612107098727,320.24,5.853580071798846,5150.6,78301.337,2025,5133.0,2026
+Vienna,2,outside centre,1,2,,496720.45,5470.84,7.566181945246678,320.24,5.853580071798846,5150.6,78301.337,2025,5133.0,2026

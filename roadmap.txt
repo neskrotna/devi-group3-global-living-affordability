@@ -72,22 +72,19 @@ Output:
 
 
 4. Define and update the analytical questions
-STATUS: PARTIAL – Initial questions completed
+STATUS: DONE – Implemented and locally validated; team review pending
 RESPONSIBLE: Edy
 
-Completed:
-- Define five analytical questions.
-- Connect questions to the user stories.
-- Document formulas, inputs and limitations.
+- Updated question 3 for the European relocation story.
+- Defined a selected monthly grocery, rent, transport and utility basket.
+- Implemented all five questions with coverage and eligibility rules.
+- Kept nominal city net-income ratios separate from national PPP wages.
 
-Remaining:
-- Update analytical question 3 according to the revised User Story 2.
-- Define a standardized basket of selected monthly living expenses.
-- Confirm the required metrics and analytical outputs.
-- Verify that all questions are supported by the available data.
-
-Output:
+Outputs:
 - docs/analytical_questions.md
+- docs/analytics.md
+- docs/analytical_results.md
+- sql/q*.sql
 
 
 5. Clean and prepare the data
@@ -259,7 +256,7 @@ Responsibilities:
 
 
 10. Integrate the three datasets
-STATUS: TODO
+STATUS: DONE – Implemented and locally validated; team review pending
 RESPONSIBLE: Edy
 
 - Load the cleaned Parquet datasets.
@@ -297,7 +294,7 @@ PHASE 4 – ANALYTICS AND VISUALIZATION
 ==================================================
 
 11. Build the analytical layer with DuckDB
-STATUS: TODO
+STATUS: DONE – Implemented and locally validated; team review pending
 RESPONSIBLE: Edy
 
 - Configure DuckDB.
@@ -318,7 +315,7 @@ Expected outputs:
 
 
 12. Build the interactive Streamlit dashboard
-STATUS: TODO
+STATUS: DONE – Implemented and locally validated; team review pending
 RESPONSIBLE: Edy
 
 - Connect Streamlit to the analytical layer.
@@ -514,3 +511,22 @@ Together:
 - GitHub documentation
 - Presentation
 - Submission
+
+==================================================
+EDY IMPLEMENTATION UPDATE – 2026-12-07
+==================================================
+
+Completed on edy-analytics-dashboard:
+- Task 4: Revised analytical questions and explicit relocation basket.
+- Task 9 (Edy's part): Business-zone schemas, provenance and reproducible Parquet exports.
+- Task 10: Validated many-to-one integration, coverage and affordability metrics.
+- Task 11: Five DuckDB queries with primary/sensitivity exports and documented findings.
+- Task 12: Streamlit dashboard with filters, coverage, tables, charts and scenario limitations.
+- Tasks 13–15 (Edy's analytical part): Integration/query/dashboard tests, executed analysis notebook, run instructions and analytical documentation.
+
+Shared work still pending:
+- Agreement on the complete architecture and streaming/database handoff.
+- End-to-end tests with Gabriela's completed streaming and storage components.
+- Combined final pipeline notebook, team review, presentation and submission.
+
+Gabriela's PostgreSQL, Docker, Spark streaming, checkpoints and database ingestion tasks are unchanged. Existing shared task statuses remain unchanged until the complete team workflow is validated.

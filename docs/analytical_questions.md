@@ -1,6 +1,6 @@
 # Analytical questions
 
-These five questions implement roadmap task 4 and map to the [README user stories](../README.md). They specify future analyses, not completed results.
+These five questions implement roadmap task 4 and map to the [README user stories](../README.md). They are implemented by `sql/q*.sql`; executed results and coverage are documented in [analytical results](analytical_results.md).
 
 ## Data and comparison rules
 
@@ -42,17 +42,17 @@ Report eligible/excluded counts. Missing prices are not zero; require complete m
 
 **Limits:** This tests a descriptive association across the available snapshots. It does not establish causality or represent a population-weighted national rent burden. Do not calculate the ratio of a country rent statistic to its PPP wage. Highlight countries with only one or two eligible cities and repeat the comparison using a disclosed minimum-city-count filter.
 
-## 3. How much of a couple's $10,000 budget remains after selected daily expenses in four European cities over 30 days?
+## 3. Which European cities leave more income after selected monthly relocation expenses?
 
-**User story:** Couple planning a one-month European trip.
+**User story:** Young professional relocating within Europe.
 
-**Inputs:** `x1` (inexpensive restaurant meal), `x6` (cappuccino), `x28` (one-way local transport ticket), city, country, and `data_quality`. Define an explicit European destination list using standardized country codes; the raw CSV has no continent field.
+**Inputs:** City net salary (`x54`), outside-centre one-bedroom rent (`x49`), monthly transit pass (`x29`), utilities for an 85 m² apartment (`x36`), internet (`x38`), selected grocery unit prices, and data quality. Join OECD national wages and Untera national property asking prices as separate context using country codes.
 
-**Grain and metrics:** Use a transparent, editable scenario for two adults: three inexpensive meals per person, one cappuccino per person, and two local transport rides per person per day. The selected daily subtotal for city `i` is `D_i = 6*x1 + 2*x6 + 4*x28`. Allocate days as `8 + 8 + 7 + 7 = 30` across four distinct cities. Calculate `selected_expenses = sum(days_i * D_i)` and `remaining_budget = 10000 - selected_expenses`. Allow different day allocations whose total remains 30.
+**Grain and metrics:** One row per eligible city in the explicit [Europe scope](analytics.md). The one-adult monthly grocery scenario is 8 litres milk (`x9`), 8 × 500 g bread (`x10`), 2 kg rice (`x11`), 2 dozen eggs (`x12`), 4 kg chicken (`x14`), 4 kg apples (`x16`), and 4 kg potatoes (`x20`). Define `G = 8*x9 + 8*x10 + 2*x11 + 2*x12 + 4*x14 + 4*x16 + 4*x20`, `L = x49 + x29 + x36 + x38 + G`, selected-expense share `100 * L / x54`, and remaining income `x54 - L`. All basket inputs must be present and salary positive.
 
-**Intended output:** City daily subtotals and a four-city scenario table showing the amount remaining for all omitted costs.
+**Intended output:** Ranked city table with selected expenses, their net-income share and remaining income. Display national annual gross PPP wages and national USD/m² benchmarks with their source years and availability flags. Missing country context does not invalidate a city-only metric; identify incomplete three-source comparisons explicitly.
 
-**Limits:** This is a historical scenario, not a full travel quote. Accommodation, flights from New York, intercity transport, attractions, insurance, and other spending are absent. Monthly residential rent must not stand in for short-stay accommodation. A positive remainder does not prove that the trip fits the budget. This question currently uses only one dataset: the story's required second dataset remains unresolved until suitable travel/accommodation data are added. Attaching national wages would not fill that gap.
+**Limits:** This is an illustrative selected basket, not a nutritional standard or complete budget. Utilities are quoted for 85 m² and are not rescaled to a one-bedroom apartment. Moving costs, deposits, insurance, health care, clothing, leisure, and unlisted food are omitted. Salary is the reported city average, not a job offer. A positive remainder does not establish affordability. The source city dates are unknown; national context has different dates, geography and monetary basis. Do not divide any nominal cost by PPP wages.
 
 ## 4. How do Vienna's home-price estimates compare with the Austrian national listing benchmark?
 
@@ -80,6 +80,6 @@ Report eligible/excluded counts. Missing prices are not zero; require complete m
 
 ## Handoff to integration and analytics
 
-Questions 1 and 2 connect cost-of-living and OECD data; questions 4 and 5 connect Vienna costs with the country property benchmark and, for question 5, separate wage context. Question 3 has an explicit unresolved travel-data dependency. All five can produce the scoped descriptive outputs above once cleaning and integration are complete. Full trip and home-ownership affordability remain outside what the current inputs establish.
+Questions 1 and 2 connect cost-of-living and OECD data; questions 4 and 5 connect Vienna costs with the country property benchmark and, for question 5, separate wage context. Question 3 connects city expenses and net salary with separately labelled national wage and property context. All five now produce the scoped descriptive outputs through the business layer and DuckDB queries. Complete relocation and home-ownership budgets remain outside what the current inputs establish.
 
-The raw Vienna row contains all columns required by questions 4 and 5 and has `data_quality = 1`; Austria is present in both country datasets. Calculate final values only from the cleaned outputs after exclusions and country mapping have been applied. Preserve units, provenance, source dates, eligibility rules, and scenario assumptions in the analytical outputs and dashboard.
+The raw Vienna row contains all columns required by questions 4 and 5 and has `data_quality = 1`; Austria is present in both country datasets. The implementation calculates final values from the cleaned outputs after exclusions and country mapping have been applied. Preserve units, provenance, source dates, eligibility rules, and scenario assumptions in the analytical outputs and dashboard.

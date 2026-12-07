@@ -94,13 +94,17 @@ devi-group3-global-living-affordability/
 │   │   ├── cost-of-living/
 │   │   ├── income/
 │   │   └── real-estate/
-│   └── cleaned/                     # Three Parquet tables + quality flags/report
+│   ├── cleaned/                     # Three Parquet tables + quality flags/report
+│   ├── business/                    # City facts, country context and build audit
+│   └── analytics/                   # Primary and sensitivity query exports
 │
 ├── notebooks/
 │   ├── data_exploration.ipynb
 │   ├── data_preprocessing.ipynb     # Separate, executed preprocessing notebook
 │   └── install_dependencies.ipynb   # Install into the selected notebook kernel
-├── src/                            # Shared cleaning functions and country mapping
+├── app.py                          # Streamlit analytical dashboard
+├── sql/                            # Five DuckDB analytical queries
+├── src/                            # Preprocessing, integration and analytics
 ├── tests/                          # Country mapping and preprocessing checks
 ├── docs/
 │   ├── analytical_questions.md
@@ -115,7 +119,7 @@ devi-group3-global-living-affordability/
 
 ## Analytical questions and preprocessing
 
-The [five analytical questions](docs/analytical_questions.md) define the metrics, inputs, and limitations for the student, travelling couple, and family stories. The travel story still needs a suitable second dataset to establish a full trip budget. The current questions scope its available output to selected daily expenses and the remaining budget.
+The [five analytical questions](docs/analytical_questions.md) cover the student, European relocation, and Vienna family stories. The [analytics guide](docs/analytics.md) documents the implemented business layer, five DuckDB queries, and Streamlit dashboard. [Executed results](docs/analytical_results.md) include coverage and limitations.
 
 The new [data preprocessing notebook](notebooks/data_preprocessing.ipynb) prepares the selected cost-of-living version 2, OECD wages, and property prices. It is separate from the exploration notebook and includes executed quality checks and Parquet read-back verification. The [preprocessing guide](docs/preprocessing.md) describes the output schemas and handoff to storage/integration.
 
@@ -152,4 +156,18 @@ Run the regression checks with:
 python -m unittest discover -s tests -v
 ```
 
-These check country aliases and ambiguous Congo records, missing versus zero values, duplicates, invalid numbers, units, Parquet round trips, unchanged raw files, and reproducible exports. Database integration, the business layer, DuckDB analysis, and the dashboard remain later roadmap tasks.
+These check country aliases and ambiguous Congo records, missing versus zero values, duplicates, invalid numbers, units, Parquet round trips, unchanged raw files, and reproducible exports. The business layer, DuckDB analyses and dashboard are implemented on this branch. Streaming/database integration remains a separate team task.
+
+### Integration, analysis and dashboard (Edy)
+
+After installing the updated `requirements.txt` in the same Python environment:
+
+```powershell
+python -m src.integration
+python -m src.analytics
+python -m streamlit run app.py
+```
+
+Integration writes `data/business/`; analytics writes `data/analytics/primary/` and `data/analytics/sensitivity/`. These are reproducible exports and can be rebuilt with the commands above. The dashboard includes country/city filters, quality sensitivity, coverage counts, downloadable tables, and one-/two-earner Vienna scenarios. The data dates and scenario exclusions remain visible.
+
+The executed [analysis notebook](notebooks/affordability_analysis.ipynb) reproduces the analytical workflow. The [analytics guide](docs/analytics.md) contains schemas, basket assumptions, test instructions and the future engineering handoff. This implementation does not modify or complete the PostgreSQL, Docker, streaming or database ingestion tasks assigned to Gabriela.

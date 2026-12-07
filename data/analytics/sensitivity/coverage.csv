@@ -1,0 +1,6 @@
+question,scope_city_count,excluded_quality,excluded_inputs_or_context,eligible_city_count,output_rows
+q1_student,4956,0,1951,3005,3005
+q2_country,4956,0,3247,1709,34
+q3_relocation,1852,0,796,1056,1056
+q4_home_benchmarks,1,0,0,1,3
+q5_family,1,0,0,1,4

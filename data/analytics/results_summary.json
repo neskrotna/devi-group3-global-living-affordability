@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "q1_student": 922,
+    "q2_country": 34,
+    "q3_relocation": 430,
+    "q4_home_benchmarks": 3,
+    "q5_family": 4
+  },
+  "sensitivity": {
+    "q1_student": 3005,
+    "q2_country": 34,
+    "q3_relocation": 1056,
+    "q4_home_benchmarks": 3,
+    "q5_family": 4
+  }
+}

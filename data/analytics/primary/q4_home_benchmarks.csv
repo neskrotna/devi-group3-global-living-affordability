@@ -1,0 +1,4 @@
+benchmark,usd_per_sqm,reference_year,source_file,listings_sampled,home_85m2_usd,difference_from_national_usd_per_sqm
+Austria national asking-price benchmark,5133.0,2026,untera-global-price-per-sqm-2026.csv,15706,436305.0,0.0
+Vienna centre,9318.15,,cost-of-living_v2.csv,,792042.75,4185.15
+Vienna outside centre,5843.77,,cost-of-living_v2.csv,,496720.45,710.7700000000004
